@@ -1,0 +1,169 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { features, promises, faqs } from "../data/features";
+
+const tierLabel = { free: "Free", premium: "Premium", soon: "Coming soon" } as const;
+const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""];
+---
+<Base>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Privacy-first app lock for Android</span>
+      <h1>Lock your apps.<br />Keep your notifications private.</h1>
+      <p class="lead">
+        Lockra puts a separate PIN on the apps you choose and hides what their notifications say,
+        so a glance at your phone gives nothing away. No ads, no trackers, no account.
+      </p>
+      <div class="cta">
+        {site.playStoreUrl
+          ? <a class="pill" href={site.playStoreUrl}>Get it on Google Play</a>
+          : <span class="pill" aria-disabled="true">{site.status}</span>}
+        <a class="pill secondary" href="#features">See features</a>
+      </div>
+      <p class="muted small">Android 12 and newer · Built for Samsung Galaxy, works on any Android phone</p>
+    </div>
+
+    <div class="phone" aria-label="Lockra lock screen preview" role="img">
+      <div class="notif">
+        <span class="notif-icon"><Icon name="bell" size={18} /></span>
+        <div><strong>WhatsApp</strong><span>3 new notifications</span></div>
+      </div>
+      <div class="lock-icon"><Icon name="lock" size={30} /></div>
+      <p class="lock-title">WhatsApp</p>
+      <p class="lock-sub">Enter PIN</p>
+      <div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="keypad">{keys.map((k) => <span>{k}</span>)}</div>
+    </div>
+  </section>
+
+  <section id="features" class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything a lock should do, and a few things others don't.</h2>
+    </div>
+    <div class="grid">
+      {features.map((f) => (
+        <article class="card feature">
+          <div class="feature-top">
+            <span class="feature-icon"><Icon name={f.icon} /></span>
+            <span class={`tag ${f.tier}`}>{tierLabel[f.tier]}</span>
+          </div>
+          <h3>{f.title}</h3>
+          <p class="muted">{f.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="privacy" class="section wrap">
+    <div class="section-head">
+      <span class="eyebrow">Our promise</span>
+      <h2>An app lock you don't have to trust blindly.</h2>
+      <p class="muted">
+        Most free app lockers pay for themselves with ads and tracking, the opposite of what a privacy app
+        should do. Lockra works entirely on your phone. There is no server, so there's nothing to leak.
+      </p>
+    </div>
+    <div class="grid promises">
+      {promises.map((p) => (
+        <div class="card promise">
+          <span class="check"><Icon name="check" size={20} /></span>
+          <h3>{p.title}</h3>
+          <p class="muted">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="card premium">
+      <div>
+        <span class="eyebrow">Lockra Premium</span>
+        <h2>Pay once, if you want the extras.</h2>
+        <p class="muted">
+          Relock timers, app groups, a time limit for Lend mode, a frosted lock screen and more. One purchase,
+          no subscription, restored automatically on a new phone. Everything that keeps you safe stays free.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section wrap faq">
+    <div class="section-head">
+      <span class="eyebrow">Questions</span>
+      <h2>Good to know</h2>
+    </div>
+    {faqs.map((f) => (
+      <details class="card">
+        <summary>{f.q}</summary>
+        <p class="muted">{f.a}</p>
+      </details>
+    ))}
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center;
+    padding-top: 72px;
+  }
+  .hero h1 { font-size: clamp(38px, 6vw, 64px); }
+  .lead { font-size: 20px; color: var(--muted); max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 16px; }
+  .cta span.pill { cursor: default; }
+
+  .phone {
+    justify-self: center; width: 300px; aspect-ratio: 9 / 18.5;
+    background: #000; color: #fff; border-radius: 44px; border: 10px solid #1d1d21;
+    padding: 18px 22px; display: flex; flex-direction: column; align-items: center;
+    box-shadow: 0 30px 80px -30px rgb(45 75 209 / 0.45);
+  }
+  .notif {
+    width: 100%; display: flex; gap: 10px; align-items: center;
+    background: #1e1e22; border-radius: 18px; padding: 10px 12px; font-size: 13px;
+    animation: drop 0.7s 0.4s both cubic-bezier(.2,.9,.3,1.2);
+  }
+  .notif div { display: flex; flex-direction: column; line-height: 1.3; }
+  .notif span:not(.notif-icon) { color: #a2a3ab; }
+  .notif-icon { width: 30px; height: 30px; border-radius: 50%; background: #25d366; display: grid; place-items: center; flex: none; }
+  @keyframes drop { from { transform: translateY(-20px); opacity: 0; } }
+  .lock-icon { margin-top: 44px; width: 60px; height: 60px; border-radius: 18px; background: #2d4bd1; display: grid; place-items: center; }
+  .lock-title { margin: 12px 0 0; font-size: 19px; }
+  .lock-sub { margin: 2px 0 0; color: #8e8f97; font-size: 13px; }
+  .dots { display: flex; gap: 14px; margin: 22px 0 auto; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; }
+  .dots i.on { background: #fff; }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; row-gap: 6px; }
+  .keypad span { text-align: center; font-size: 24px; font-weight: 300; height: 40px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .feature h3 { font-size: 20px; margin-top: 18px; }
+  .feature p { margin: 0; }
+  .feature-top { display: flex; justify-content: space-between; align-items: center; }
+  .feature-icon { width: 48px; height: 48px; border-radius: 16px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; }
+  .tag { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+  .tag.free { background: var(--brand-soft); color: var(--brand); }
+  .tag.premium { background: var(--premium-soft); color: var(--premium); }
+  .tag.soon { background: var(--bg); color: var(--muted); }
+
+  .promises { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .promise h3 { font-size: 19px; margin-top: 14px; }
+  .promise p { margin: 0; }
+  .check { width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; }
+
+  .premium { padding: 48px; background: linear-gradient(135deg, var(--surface), var(--premium-soft)); }
+  .premium h2 { font-size: clamp(28px, 4vw, 38px); }
+  .premium p { max-width: 640px; margin: 0; }
+
+  .faq details { margin-bottom: 12px; padding: 22px 28px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 18px; }
+  .faq details p { margin: 12px 0 0; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .phone { width: 260px; }
+    .premium { padding: 28px; }
+  }
+</style>

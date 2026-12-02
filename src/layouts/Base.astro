@@ -1,0 +1,128 @@
+---
+import { site } from "../data/site";
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tagline}`;
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/#features", label: "Features" },
+  { href: "/#privacy", label: "Privacy" },
+  { href: "/changelog", label: "What's new" },
+  { href: "/privacy-policy", label: "Policy" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#2D4BD1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="/" class="brand" aria-label="Lockra home">
+          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <span>Lockra</span>
+        </a>
+        <nav aria-label="Main">
+          {nav.map((item) => <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p><strong>Lockra</strong>: privacy-first app lock for Android.</p>
+        <p class="muted">
+          No ads · No trackers · No account ·
+          <a href="/privacy-policy">Privacy policy</a> · <a href="/changelog">What's new</a>
+        </p>
+        <p class="muted small">© {new Date().getFullYear()} Lockra. Android is a trademark of Google LLC.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --brand: #2d4bd1;
+    --brand-soft: #e8ecfc;
+    --bg: #f4f4f6;
+    --surface: #ffffff;
+    --text: #111114;
+    --muted: #5f6068;
+    --line: #e3e3e8;
+    --premium: #8a5a00;
+    --premium-soft: #fff1d6;
+    --radius: 26px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --brand: #7d93ff;
+      --brand-soft: #1c2240;
+      --bg: #000000;
+      --surface: #17171a;
+      --text: #f2f2f5;
+      --muted: #a2a3ab;
+      --line: #2a2a2f;
+      --premium: #ffc861;
+      --premium-soft: #33270f;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "SamsungOne", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; }
+  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 20px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { border-radius: 9px; }
+  nav { display: flex; gap: 4px; overflow-x: auto; }
+  nav a { color: var(--muted); padding: 8px 12px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--text); background: var(--surface); text-decoration: none; }
+  @media (max-width: 560px) { nav a:nth-child(-n + 2) { display: none; } }
+  .footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 40px 0; }
+  .footer p { margin: 6px 0; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 28px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px;
+    background: var(--brand); color: #fff;
+  }
+  .pill:hover { text-decoration: none; filter: brightness(1.08); }
+  .pill.secondary { background: var(--surface); color: var(--text); }
+  .section { padding-top: 96px; }
+  .section-head { max-width: 640px; margin-bottom: 36px; }
+  .section-head h2 { font-size: clamp(30px, 4vw, 42px); }
+  .eyebrow { color: var(--brand); font-weight: 600; font-size: 15px; margin-bottom: 8px; display: block; }
+</style>
