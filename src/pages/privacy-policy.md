@@ -21,6 +21,7 @@ Lockra is an app lock for Android. It is built to work entirely on your phone. T
 | The list of apps you chose to lock, and any app groups | To know which apps to protect | On your phone only |
 | A scrambled (hashed) version of your PIN or password | To check what you type. The PIN itself is never stored | On your phone only, excluded from backups and phone-to-phone transfers |
 | A log of wrong PIN attempts (which app, when) | So you can see if someone tried to get in | On your phone only, deleted after 30 days or when you clear it |
+| Intruder photos (only if you turn this on) | To show you who entered a wrong PIN | In Lockra's private storage on your phone only, deleted with the log entry (after 30 days or when you clear it) |
 | Your settings | To remember your choices | On your phone only |
 
 Uninstalling Lockra deletes all of this.
@@ -32,6 +33,8 @@ Uninstalling Lockra deletes all of this.
 - **Notification access** (optional, only if you turn on Private notifications): to remove notifications from locked apps and replace them with a generic one showing only the app's name. Lockra looks at a notification only to decide whether to hide it. It never stores, logs or sends notification content.
 - **List of installed apps**: to show you which apps you can lock, and to suggest apps worth locking in the Privacy check. This list is never sent anywhere.
 - **Run in the background, start at boot, notifications**: to keep protection running and show the "Lockra is active" notification.
+- **Camera** (optional, only if you turn on Intruder photo): to take one photo with the front camera after two wrong PINs in a row. Photos are never uploaded, shared or backed up.
+- **Device admin** (optional, only if you turn on Protect Lockra): used only to stop Lockra being uninstalled while protection is on. Lockra declares no device admin policies, so it cannot wipe, lock or monitor your phone. Turn Protect Lockra off in the app to remove it.
 - **Motion sensor** (optional, only if you turn on Shake to lock): to notice a firm shake. Readings are not stored.
 - **Biometrics** (optional): to let you unlock with your fingerprint or face. Lockra never sees your fingerprint or face data; Android only tells it whether the check passed.
 

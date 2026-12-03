@@ -38,6 +38,13 @@ export const features: Feature[] = [
     tier: "free",
   },
   {
+    title: "Protect Lockra",
+    description:
+      "Settings and the uninstall screen ask for your PIN, so nobody can switch Lockra off or delete it to get into your apps.",
+    icon: "shield",
+    tier: "free",
+  },
+  {
     title: "Wrong-PIN log",
     description:
       "See which app someone tried to open and when. Repeated wrong guesses lock them out for longer and longer.",
@@ -71,9 +78,10 @@ export const features: Feature[] = [
   },
   {
     title: "Intruder photo",
-    description: "Optionally snap a photo of whoever types a wrong PIN. Stored only on your phone.",
+    description:
+      "Optionally, the front camera snaps whoever gets your PIN wrong twice. The photo stays on your phone, in the wrong-PIN log.",
     icon: "eye",
-    tier: "soon",
+    tier: "premium",
   },
 ];
 

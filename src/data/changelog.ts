@@ -6,6 +6,10 @@ export const changelog = [
     date: "2026-12-03",
     title: "In development",
     items: [
+      "Protect Lockra: Settings and uninstalling need your PIN",
+      "Intruder photo after two wrong PINs, kept on your phone",
+      "Locked apps are covered about 3x faster",
+      "Colour lock screen style and a glow in each app's colour",
       "Private notifications: locked apps show only the app name",
       "Privacy check with suggested apps to lock",
       "Scrambled keypad and hidden key presses",
