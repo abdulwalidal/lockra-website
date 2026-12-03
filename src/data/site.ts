@@ -9,6 +9,5 @@ export const site = {
   status: "Coming soon to Google Play",
   // TODO: replace with the real Play Store link at launch.
   playStoreUrl: null as string | null,
-  // TODO: replace with a support address on your own domain before going live.
-  supportEmail: null as string | null,
+  supportEmail: "support@awstudios.dev" as string | null,
 };

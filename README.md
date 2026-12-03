@@ -30,5 +30,5 @@ Content lives in `src/data/`, so most updates are a one-file edit:
 ## Before launch
 
 - [ ] Add the Play Store link in `src/data/site.ts`
-- [ ] Add a support email and update the policy's Contact section
+- [x] Support email: support@awstudios.dev (Cloudflare Email Routing)
 - [x] Address: awstudios.dev/lockra (`base` in `astro.config.mjs`; `/` redirects there via `vercel.json` until a studio homepage exists)

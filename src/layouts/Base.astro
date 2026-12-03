@@ -46,6 +46,7 @@ const nav = [
         <p class="muted">
           No ads · No trackers · No account ·
           <a href={url("/privacy-policy")}>Privacy policy</a> · <a href={url("/changelog")}>What's new</a>
+          {site.supportEmail && <> · <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></>}
         </p>
         <p class="muted small">© {new Date().getFullYear()} Lockra. Android is a trademark of Google LLC.</p>
       </div>

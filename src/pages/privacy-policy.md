@@ -52,4 +52,4 @@ If this policy changes, the new version will be published at this address with a
 
 ## Contact
 
-A support email address will be published here before Lockra is released.
+Questions about privacy or anything else: [support@awstudios.dev](mailto:support@awstudios.dev). Lockra is made by AW Studios.
