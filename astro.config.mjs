@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 
-// Set `site` to the real domain once you have one (used for canonical links).
+// The live address (used for canonical links and sharing previews).
 export default defineConfig({
-  site: "https://lockra.vercel.app",
+  site: "https://lockra.awstudios.dev",
 });

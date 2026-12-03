@@ -31,4 +31,4 @@ Content lives in `src/data/`, so most updates are a one-file edit:
 
 - [ ] Add the Play Store link in `src/data/site.ts`
 - [ ] Add a support email and update the policy's Contact section
-- [ ] Set the real domain in `astro.config.mjs`
+- [x] Domain: lockra.awstudios.dev (set in `astro.config.mjs`)
