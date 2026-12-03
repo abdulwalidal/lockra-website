@@ -5,6 +5,7 @@
   ],
   "rewrites": [
     { "source": "/securebackup", "destination": "https://secure-backup-site.vercel.app/securebackup" },
+    { "source": "/securebackup/", "destination": "https://secure-backup-site.vercel.app/securebackup" },
     { "source": "/securebackup/:path*", "destination": "https://secure-backup-site.vercel.app/securebackup/:path*" }
   ]
 }
