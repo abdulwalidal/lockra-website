@@ -1,6 +1,9 @@
 import { defineConfig } from "astro/config";
 
-// The live address (used for canonical links and sharing previews).
+// Lockra lives at awstudios.dev/lockra: every page and asset is served under /lockra.
+// Built into dist/lockra so Vercel (serving dist/) puts it at that path too.
 export default defineConfig({
-  site: "https://lockra.awstudios.dev",
+  site: "https://awstudios.dev",
+  base: "/lockra",
+  outDir: "./dist/lockra",
 });

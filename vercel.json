@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/", "destination": "/lockra", "permanent": false }
+  ]
+}
