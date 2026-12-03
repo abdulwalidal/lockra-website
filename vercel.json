@@ -1,7 +1,8 @@
 {
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/", "destination": "/lockra", "permanent": false }
+    { "source": "/", "destination": "/lockra", "permanent": false },
+    { "source": "/securebackup/", "destination": "/securebackup", "permanent": true }
   ],
   "rewrites": [
     { "source": "/securebackup", "destination": "https://secure-backup-site.vercel.app/securebackup" },
