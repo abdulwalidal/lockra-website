@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/inter";
 import { site } from "../data/site";
 import { url } from "../lib/url";
 interface Props { title?: string; description?: string }
@@ -7,9 +8,10 @@ const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: ${site.tag
 const path = Astro.url.pathname.replace(/\/$/, "");
 const nav = [
   { href: url("/#features"), label: "Features" },
+  { href: url("/#how"), label: "How it works" },
   { href: url("/#privacy"), label: "Privacy" },
+  { href: url("/#faq"), label: "FAQ" },
   { href: url("/changelog"), label: "What's new" },
-  { href: url("/privacy-policy"), label: "Policy" },
 ];
 ---
 <!doctype html>
@@ -19,11 +21,13 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Lockra by AW Studios" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#2D4BD1" />
+    <meta name="theme-color" content="#070b16" />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
-    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="canonical" href={new URL(path || "/lockra", "https://awstudios.dev")} />
   </head>
   <body>
     <header class="topbar">
@@ -35,6 +39,7 @@ const nav = [
         <nav aria-label="Main">
           {nav.map((item) => <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>)}
         </nav>
+        <span class="nav-cta">{site.playStoreUrl ? <a href={site.playStoreUrl}>Get the app</a> : "Coming soon"}</span>
       </div>
     </header>
     <main>
@@ -42,45 +47,61 @@ const nav = [
     </main>
     <footer class="footer">
       <div class="wrap footer-inner">
-        <p><strong>Lockra</strong>: privacy-first app lock for Android.</p>
-        <p class="muted">
-          No ads · No trackers · No account ·
-          <a href={url("/privacy-policy")}>Privacy policy</a> · <a href={url("/changelog")}>What's new</a>
-          {site.supportEmail && <> · <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></>}
-        </p>
-        <p class="muted small">© {new Date().getFullYear()} Lockra. Android is a trademark of Google LLC.</p>
+        <div class="footer-top">
+          <a href={url("/")} class="brand">
+            <img src={url("/favicon.svg")} alt="" width="28" height="28" />
+            <span>Lockra</span>
+          </a>
+          <p class="muted">Lock your apps. Keep your notifications private.<br />No ads · No trackers · No account.</p>
+        </div>
+        <div class="footer-links">
+          <a href={url("/privacy-policy")}>Privacy policy</a>
+          <a href={url("/changelog")}>What's new</a>
+          {site.supportEmail && <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>}
+          <a href="https://awstudios.dev">More from AW Studios</a>
+        </div>
+        <p class="muted small">© {new Date().getFullYear()} AW Studios. Android and Google Play are trademarks of Google LLC.</p>
       </div>
     </footer>
+    <script>
+      // Fade sections up as they scroll into view; everything shows at once for reduced motion.
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        items.forEach((el) => el.classList.add("in"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          }),
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
+        );
+        items.forEach((el) => io.observe(el));
+      }
+      // Topbar gains a solid edge once the page scrolls.
+      const bar = document.querySelector(".topbar");
+      const onScroll = () => bar?.classList.toggle("scrolled", scrollY > 8);
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --brand: #2d4bd1;
-    --brand-soft: #e8ecfc;
-    --bg: #f4f4f6;
-    --surface: #ffffff;
-    --text: #111114;
-    --muted: #5f6068;
-    --line: #e3e3e8;
-    --premium: #8a5a00;
-    --premium-soft: #fff1d6;
-    --radius: 26px;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --brand: #7d93ff;
-      --brand-soft: #1c2240;
-      --bg: #000000;
-      --surface: #17171a;
-      --text: #f2f2f5;
-      --muted: #a2a3ab;
-      --line: #2a2a2f;
-      --premium: #ffc861;
-      --premium-soft: #33270f;
-      color-scheme: dark;
-    }
+    --bg: #070b16;
+    --surface: #0e1526;
+    --surface-2: #131c31;
+    --line: rgb(255 255 255 / 0.08);
+    --text: #f3f5fb;
+    --muted: #9aa3b8;
+    --brand: #4f6bff;
+    --brand-deep: #2d4bd1;
+    --violet: #8b5cf6;
+    --mint: #34d399;
+    --amber: #fbbf24;
+    --gradient: linear-gradient(135deg, #4f6bff, #8b5cf6);
+    --radius: 24px;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -88,43 +109,57 @@ const nav = [
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: "SamsungOne", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     font-size: 17px;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--brand); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.5em; }
-  .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { line-height: 1.1; letter-spacing: -0.025em; margin: 0 0 0.5em; }
+  .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
   .muted { color: var(--muted); }
   .small { font-size: 14px; }
-  .topbar {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-  }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; font-size: 20px; }
-  .brand:hover { text-decoration: none; }
+  .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .topbar { position: sticky; top: 0; z-index: 30; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  .topbar.scrolled { background: rgb(7 11 22 / 0.78); backdrop-filter: blur(16px) saturate(1.4); border-color: var(--line); }
+  .topbar-inner { display: flex; align-items: center; gap: 20px; height: 70px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
   .brand img { border-radius: 9px; }
-  nav { display: flex; gap: 4px; overflow-x: auto; }
-  nav a { color: var(--muted); padding: 8px 12px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
-  nav a:hover, nav a[aria-current="page"] { color: var(--text); background: var(--surface); text-decoration: none; }
-  @media (max-width: 560px) { nav a:nth-child(-n + 2) { display: none; } }
-  .footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 40px 0; }
-  .footer p { margin: 6px 0; }
-  .card { background: var(--surface); border-radius: var(--radius); padding: 28px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 17px;
-    background: var(--brand); color: #fff;
+  nav { display: flex; gap: 2px; margin-left: auto; }
+  nav a { color: var(--muted); padding: 8px 13px; border-radius: 999px; font-size: 15px; transition: color .2s, background .2s; white-space: nowrap; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--text); background: rgb(255 255 255 / 0.06); }
+  .nav-cta { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: rgb(79 107 255 / 0.14); color: #b9c4ff; border: 1px solid rgb(79 107 255 / 0.35); white-space: nowrap; }
+  @media (max-width: 860px) { nav a:not(:last-child) { display: none; } }
+  @media (max-width: 520px) { nav { display: none; } .nav-cta { margin-left: auto; } }
+
+  .section { padding-top: 120px; }
+  .section-head { max-width: 680px; margin-bottom: 44px; }
+  .section-head.center { margin-inline: auto; text-align: center; }
+  .section-head h2 { font-size: clamp(32px, 4.4vw, 48px); }
+  .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 14px; }
+  .card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform .15s, background .2s, box-shadow .2s; }
+  .pill:hover { transform: translateY(-1px); }
+  .pill.primary { background: var(--gradient); color: #fff; box-shadow: 0 12px 34px -12px rgb(79 107 255 / 0.8); }
+  .pill.ghost { background: rgb(255 255 255 / 0.06); border: 1px solid var(--line); }
+  .pill.ghost:hover { background: rgb(255 255 255 / 0.1); }
+  .pill.disabled { cursor: default; }
+  .pill.disabled:hover { transform: none; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
   }
-  .pill:hover { text-decoration: none; filter: brightness(1.08); }
-  .pill.secondary { background: var(--surface); color: var(--text); }
-  .section { padding-top: 96px; }
-  .section-head { max-width: 640px; margin-bottom: 36px; }
-  .section-head h2 { font-size: clamp(30px, 4vw, 42px); }
-  .eyebrow { color: var(--brand); font-weight: 600; font-size: 15px; margin-bottom: 8px; display: block; }
+
+  .footer { margin-top: 140px; border-top: 1px solid var(--line); padding: 52px 0 60px; }
+  .footer-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: flex-start; }
+  .footer-top p { margin: 0; text-align: right; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 28px 0 16px; }
+  .footer-links a { color: var(--muted); }
+  .footer-links a:hover { color: var(--text); }
+  @media (max-width: 640px) { .footer-top p { text-align: left; } }
 </style>
