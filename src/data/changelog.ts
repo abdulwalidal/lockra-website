@@ -2,6 +2,19 @@
 
 export const changelog = [
   {
+    version: "0.2.0",
+    date: "2026-12-05",
+    title: "Setup guide, Help & tips, and protection checks",
+    items: [
+      "A new setup guide: welcome, how it works, PIN, permissions and picking apps, with Samsung-friendly steps",
+      "Help & tips built in: 17 short articles, searchable, with a button to each fix",
+      "Lockra warns you (on Home and with a notification) if something stops it locking",
+      "Long-press an app on Home for everything about it: lock, groups and wrong attempts",
+      "Lock all suggested apps in one tap from All Apps",
+      "Fixed: an app unlocked in split screen or pop-up view no longer asks for the PIN again",
+    ],
+  },
+  {
     version: "0.1.0",
     date: "2026-12-03",
     title: "In development",

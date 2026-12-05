@@ -5,7 +5,7 @@ export const site = {
   tagline: "Lock your apps. Keep your notifications private.",
   description:
     "Lockra is a privacy-first app lock for Android. Separate PIN, private notifications, no ads, no trackers, no account.",
-  version: "0.1.0",
+  version: "0.2.0",
   status: "Coming soon to Google Play",
   // TODO: replace with the real Play Store link at launch.
   playStoreUrl: null as string | null,
