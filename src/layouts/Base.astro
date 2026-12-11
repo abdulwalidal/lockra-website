@@ -25,7 +25,7 @@ const nav = [
     <meta property="og:site_name" content="Lockra by AW Studios" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta name="theme-color" content="#070b16" />
+    <meta name="theme-color" content="#101018" />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="canonical" href={new URL(path || "/lockra", "https://awstudios.dev")} />
   </head>
@@ -36,7 +36,11 @@ const nav = [
           <img src={url("/favicon.svg")} alt="" width="32" height="32" />
           <span>Lockra</span>
         </a>
-        <nav aria-label="Main">
+        <details class="mobile-nav">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile navigation">{nav.map(item => <a href={item.href}>{item.label}</a>)}</nav>
+        </details>
+        <nav class="desktop-nav" aria-label="Main">
           {nav.map((item) => <a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a>)}
         </nav>
         <span class="nav-cta">{site.playStoreUrl ? <a href={site.playStoreUrl}>Get the app</a> : "Coming soon"}</span>
@@ -64,43 +68,35 @@ const nav = [
       </div>
     </footer>
     <script>
-      // Fade sections up as they scroll into view; everything shows at once for reduced motion.
-      const items = document.querySelectorAll<HTMLElement>(".reveal");
-      if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        items.forEach((el) => el.classList.add("in"));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => entries.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-          }),
-          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
-        );
-        items.forEach((el) => io.observe(el));
-      }
-      // Topbar gains a solid edge once the page scrolls.
-      const bar = document.querySelector(".topbar");
-      const onScroll = () => bar?.classList.toggle("scrolled", scrollY > 8);
-      addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
+      const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+      menu?.addEventListener("click", (event) => {
+        if (event.target instanceof HTMLAnchorElement) menu.open = false;
+      });
+      menu?.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
     </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --bg: #070b16;
-    --surface: #0e1526;
-    --surface-2: #131c31;
+    --bg: #101018;
+    --surface: #191824;
+    --surface-2: #211e2e;
     --line: rgb(255 255 255 / 0.08);
     --text: #f3f5fb;
-    --muted: #9aa3b8;
+    --muted: #beb9cf;
     --brand: #4f6bff;
     --brand-deep: #2d4bd1;
     --violet: #8b5cf6;
     --mint: #34d399;
     --amber: #fbbf24;
     --gradient: linear-gradient(135deg, #4f6bff, #8b5cf6);
-    --radius: 24px;
+    --radius: 17px;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
@@ -121,8 +117,8 @@ const nav = [
   .small { font-size: 14px; }
   .gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
-  .topbar { position: sticky; top: 0; z-index: 30; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
-  .topbar.scrolled { background: rgb(7 11 22 / 0.78); backdrop-filter: blur(16px) saturate(1.4); border-color: var(--line); }
+  .topbar { position: sticky; top: 0; z-index: 30; transition: background .3s, border-color .3s; background:var(--bg); border-bottom:1px solid var(--line); }
+
   .topbar-inner { display: flex; align-items: center; gap: 20px; height: 70px; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
   .brand img { border-radius: 9px; }
@@ -130,24 +126,29 @@ const nav = [
   nav a { color: var(--muted); padding: 8px 13px; border-radius: 999px; font-size: 15px; transition: color .2s, background .2s; white-space: nowrap; }
   nav a:hover, nav a[aria-current="page"] { color: var(--text); background: rgb(255 255 255 / 0.06); }
   .nav-cta { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 999px; background: rgb(79 107 255 / 0.14); color: #b9c4ff; border: 1px solid rgb(79 107 255 / 0.35); white-space: nowrap; }
-  @media (max-width: 860px) { nav a:not(:last-child) { display: none; } }
-  @media (max-width: 520px) { nav { display: none; } .nav-cta { margin-left: auto; } }
-
-  .section { padding-top: 120px; }
+  .mobile-nav { display:none; }
+  @media (max-width: 860px) {
+    .desktop-nav { display:none; }
+    .mobile-nav { display:block; margin-left:auto; }
+    .mobile-nav summary { cursor:pointer; }
+    .mobile-nav nav { position:absolute; top:100%; right:16px; display:grid; padding:10px; min-width:170px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+  }
+  section[id] { scroll-margin-top:80px; }
+  .section { padding-top: clamp(54px,7vw,94px); }
   .section-head { max-width: 680px; margin-bottom: 44px; }
   .section-head.center { margin-inline: auto; text-align: center; }
   .section-head h2 { font-size: clamp(32px, 4.4vw, 48px); }
   .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #a5b4fc; margin-bottom: 14px; }
-  .card { background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: var(--radius); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
   .pill { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform .15s, background .2s, box-shadow .2s; }
   .pill:hover { transform: translateY(-1px); }
-  .pill.primary { background: var(--gradient); color: #fff; box-shadow: 0 12px 34px -12px rgb(79 107 255 / 0.8); }
+  .pill.primary { background: #d0c3ff; color: #221c33; }
   .pill.ghost { background: rgb(255 255 255 / 0.06); border: 1px solid var(--line); }
   .pill.ghost:hover { background: rgb(255 255 255 / 0.1); }
   .pill.disabled { cursor: default; }
   .pill.disabled:hover { transform: none; }
 
-  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
+  .reveal { opacity: 1; transform: none; transition: opacity .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0ms); }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
